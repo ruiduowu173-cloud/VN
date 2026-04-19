@@ -1,0 +1,158 @@
+@import 'tailwindcss';
+
+/* ── DESIGN.md Apple tokens ────────────────────────────────── */
+:root {
+  color-scheme: light;
+  /* surfaces */
+  --bg-page:      #f5f5f7;
+  --bg-elevated:  #ffffff;
+  --bg-hero:      #000000;
+  --bg-card:      #ffffff;
+  --bg-dark-card: #272729;
+  /* text */
+  --text-primary:   #1d1d1f;
+  --text-secondary: rgba(0,0,0,0.80);
+  --text-tertiary:  rgba(0,0,0,0.48);
+  --text-on-dark:   #f5f5f7;
+  /* interactive – ONE accent */
+  --accent:       #0071e3;
+  --accent-hover: #0077ed;
+  --accent-link:  #0066cc;
+  /* separators */
+  --separator: rgba(0,0,0,0.12);
+  /* tab bar */
+  --tab-bar-bg: rgba(255,255,255,0.72);
+  --tab-bar-border: rgba(0,0,0,0.14);
+  /* shadows */
+  --shadow-card: rgba(0,0,0,0.22) 3px 5px 30px 0px;
+  --shadow-sm:   rgba(0,0,0,0.12) 0 2px 8px 0;
+  /* blur */
+  --nav-blur: saturate(180%) blur(20px);
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg-page:      #000000;
+  --bg-elevated:  #1d1d1f;
+  --bg-hero:      #1d1d1f;
+  --bg-card:      #272729;
+  --bg-dark-card: #2a2a2d;
+  --text-primary:   #f5f5f7;
+  --text-secondary: rgba(235,235,245,0.60);
+  --text-tertiary:  rgba(235,235,245,0.35);
+  --text-on-dark:   #f5f5f7;
+  --accent:       #0a84ff;
+  --accent-hover: #2997ff;
+  --accent-link:  #2997ff;
+  --separator: rgba(255,255,255,0.10);
+  --tab-bar-bg: rgba(22,22,23,0.82);
+  --tab-bar-border: rgba(255,255,255,0.10);
+  --shadow-card: rgba(0,0,0,0.55) 3px 5px 30px 0px;
+  --shadow-sm:   rgba(0,0,0,0.40) 0 2px 8px 0;
+}
+
+/* ── Tailwind theme extensions ──────────────────────────────── */
+@theme inline {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display',
+    'PingFang SC', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-display:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+    'PingFang SC', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* ── Base ───────────────────────────────────────────────────── */
+html, body, #app { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.47;
+  letter-spacing: -0.022em;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+/* ── Typography helpers ─────────────────────────────────────── */
+.t-hero {
+  font-family: var(--font-display);
+  font-size: 3.5rem;   /* 56px */
+  font-weight: 600;
+  line-height: 1.07;
+  letter-spacing: -0.017em;
+}
+.t-section {
+  font-family: var(--font-display);
+  font-size: 2.5rem;   /* 40px */
+  font-weight: 600;
+  line-height: 1.10;
+}
+.t-tile {
+  font-family: var(--font-display);
+  font-size: 1.75rem;  /* 28px */
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: 0.007em;
+}
+.t-card-title {
+  font-family: var(--font-display);
+  font-size: 1.31rem;  /* 21px */
+  font-weight: 700;
+  line-height: 1.19;
+}
+.t-subhead {
+  font-family: var(--font-display);
+  font-size: 1.31rem;  /* 21px */
+  font-weight: 400;
+  line-height: 1.19;
+}
+.t-body {
+  font-size: 1.0625rem; /* 17px */
+  font-weight: 400;
+  line-height: 1.47;
+  letter-spacing: -0.022em;
+}
+.t-caption {
+  font-size: 0.875rem; /* 14px */
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.014em;
+}
+.t-micro {
+  font-size: 0.75rem;  /* 12px */
+  font-weight: 400;
+  line-height: 1.33;
+  letter-spacing: -0.008em;
+}
+
+/* ── Safe areas ─────────────────────────────────────────────── */
+.pt-safe { padding-top:  env(safe-area-inset-top, 0px); }
+.pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+/* ── Pill CTA ───────────────────────────────────────────────── */
+.pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 14px;
+  border-radius: 980px;
+  font-size: 0.875rem;
+  letter-spacing: -0.014em;
+  text-decoration: none;
+  border: 1px solid var(--accent-link);
+  color: var(--accent-link);
+  transition: opacity 0.15s;
+}
+.pill-link:hover { text-decoration: underline; }
+
+/* ── Reduced motion ─────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

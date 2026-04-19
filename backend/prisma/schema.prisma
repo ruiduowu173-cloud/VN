@@ -1,0 +1,121 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  passwordHash String   @map("password_hash")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  phrases             Phrase[]
+  expenses            Expense[]
+  trips               Trip[]
+  checklistTemplates  ChecklistTemplate[]
+  fxSnapshots         FxSnapshot[]
+}
+
+model Phrase {
+  id         String   @id @default(cuid())
+  userId     String   @map("user_id")
+  category   String
+  vi         String   @db.Text
+  zh         String   @db.Text
+  pinyin     String?  @db.Text
+  isFavorite Boolean  @default(false) @map("is_favorite")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, category])
+}
+
+model Expense {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  amountVnd Decimal  @map("amount_vnd") @db.Decimal(14, 2)
+  category  String?
+  note      String?  @db.Text
+  spentAt   DateTime @map("spent_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, spentAt])
+}
+
+model FxSnapshot {
+  id        String   @id @default(cuid())
+  userId    String?  @map("user_id")
+  fromCode  String   @map("from_code")
+  toCode    String   @map("to_code")
+  rate      Decimal  @db.Decimal(20, 8)
+  source    String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([fromCode, toCode, createdAt])
+}
+
+model Trip {
+  id        String    @id @default(cuid())
+  userId    String    @map("user_id")
+  title     String
+  startDate DateTime? @map("start_date") @db.Date
+  endDate   DateTime? @map("end_date") @db.Date
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+
+  user User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  days TripDay[]
+}
+
+model TripDay {
+  id       String   @id @default(cuid())
+  tripId   String   @map("trip_id")
+  dayIndex Int      @map("day_index")
+  date     DateTime @db.Date
+
+  trip   Trip    @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  places Place[]
+
+  @@unique([tripId, dayIndex])
+}
+
+model Place {
+  id        String  @id @default(cuid())
+  tripDayId String  @map("trip_day_id")
+  name      String
+  address   String? @db.Text
+  mapUrl    String? @map("map_url") @db.Text
+  tags      Json?
+  sortOrder Int     @default(0) @map("sort_order")
+
+  tripDay TripDay @relation(fields: [tripDayId], references: [id], onDelete: Cascade)
+}
+
+model ChecklistTemplate {
+  id     String @id @default(cuid())
+  userId String @map("user_id")
+  name   String
+
+  user  User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items ChecklistItem[]
+}
+
+model ChecklistItem {
+  id         String  @id @default(cuid())
+  templateId String  @map("template_id")
+  title      String
+  done       Boolean @default(false)
+  sortOrder  Int     @default(0) @map("sort_order")
+
+  template ChecklistTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+}

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VietnamWeb — 极简呈现</title>
+    <link rel="stylesheet" href="css/apple-ui.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <div class="nav__inner">
+        <a class="nav__brand" href="#">VietnamWeb</a>
+        <nav class="nav__links" aria-label="主导航">
+          <a href="#product">产品</a>
+          <a href="#experience">体验</a>
+          <a href="#support">支持</a>
+        </nav>
+        <div class="nav__actions">
+          <a class="link-quiet" href="#contact">联系</a>
+          <a class="btn btn--primary btn--sm" href="#cta">了解详情</a>
+        </div>
+        <button
+          class="nav__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-drawer"
+        >
+          <span class="sr-only">打开菜单</span>
+          <span></span><span></span>
+        </button>
+      </div>
+      <div id="nav-drawer" class="nav__drawer" hidden>
+        <a href="#product">产品</a>
+        <a href="#experience">体验</a>
+        <a href="#support">支持</a>
+        <a href="#contact">联系</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__bg" aria-hidden="true"></div>
+        <div class="wrap hero__content">
+          <p class="eyebrow">全新登场</p>
+          <h1 id="hero-title" class="display">
+            少即是多。<br />
+            清晰，即力量。
+          </h1>
+          <p class="lead hero__lead">
+            以留白与秩序构建界面，让内容成为唯一的主角。为注重质感的产品与品牌而生。
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#cta">立即探索</a>
+            <a class="btn btn--ghost" href="#product">观看概览</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="product" class="section section--tight">
+        <div class="wrap">
+          <header class="section__head">
+            <h2 class="title">为专注而设计</h2>
+            <p class="subtitle">
+              大字号、轻层级、克制的色彩。每一处间距都服务于阅读与行动。
+            </p>
+          </header>
+          <div class="grid-3">
+            <article class="card">
+              <div class="card__icon" aria-hidden="true">◆</div>
+              <h3 class="card__title">排版</h3>
+              <p class="card__text">
+                系统级字体栈，接近 SF Pro 的阅读节奏，标题与正文层级一目了然。
+              </p>
+            </article>
+            <article class="card">
+              <div class="card__icon" aria-hidden="true">◇</div>
+              <h3 class="card__title">影像</h3>
+              <p class="card__text">
+                全宽视觉带与柔和渐变，用光影替代装饰，让页面拥有电影般的开场。
+              </p>
+            </article>
+            <article class="card">
+              <div class="card__icon" aria-hidden="true">○</div>
+              <h3 class="card__title">交互</h3>
+              <p class="card__text">
+                细微过渡与悬停反馈，不抢夺注意力，只确认每一次操作。
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="showcase">
+        <div class="showcase__visual" role="img" aria-label="抽象产品氛围图"></div>
+        <div class="wrap showcase__copy">
+          <p class="eyebrow eyebrow--on-dark">沉浸体验</p>
+          <h2 class="title title--on-dark">
+            在安静中<br />
+            听见细节
+          </h2>
+          <p class="subtitle subtitle--on-dark">
+            深色区块与浅色内容区交替，形成自然的浏览节拍。适合讲述一条完整的产品故事。
+          </p>
+        </div>
+      </section>
+
+      <section id="support" class="section">
+        <div class="wrap split">
+          <div>
+            <h2 class="title">规格与兼容</h2>
+            <p class="subtitle split__lead">
+              响应式栅格与语义化 HTML，便于后续接入任意框架或设计令牌。
+            </p>
+          </div>
+          <dl class="specs">
+            <div class="specs__row">
+              <dt>布局</dt>
+              <dd>流体容器 · 最大宽度 980px</dd>
+            </div>
+            <div class="specs__row">
+              <dt>字体</dt>
+              <dd>系统 UI 栈（含 SF Pro 系）</dd>
+            </div>
+            <div class="specs__row">
+              <dt>主题</dt>
+              <dd>浅色主界面 + 深色展示带</dd>
+            </div>
+            <div class="specs__row">
+              <dt>动效</dt>
+              <dd>CSS 过渡，尊重 prefers-reduced-motion</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="cta" class="section section--cta">
+        <div class="wrap cta-panel">
+          <div>
+            <h2 class="title">准备开始？</h2>
+            <p class="subtitle cta-panel__sub">
+              将品牌叙事放进这套骨架里，替换文案与图片即可上线验证。
+            </p>
+          </div>
+          <a class="btn btn--inverse" href="#contact">预约演示</a>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="footer">
+      <div class="wrap footer__grid">
+        <div>
+          <p class="footer__brand">VietnamWeb</p>
+          <p class="footer__note">Apple 风格灵感 · 非官方设计系统</p>
+        </div>
+        <div class="footer__links">
+          <a href="#">隐私</a>
+          <a href="#">条款</a>
+          <a href="mailto:hello@example.com">邮件</a>
+        </div>
+      </div>
+      <p class="footer__legal">© <span id="y"></span> VietnamWeb. 保留所有权利。</p>
+    </footer>
+
+    <script src="js/nav.js"></script>
+    <script>
+      document.getElementById("y").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "vietnamweb",
+  "version": "1.0.0",
+  "description": "前后端分离：Vue 3 + TypeScript + Vite（`frontend/`），Fastify + Prisma + MySQL（`backend/`）。UI 参照仓库根目录 [DESIGN.md](./DESIGN.md)（getdesign Apple 风）。",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:report": "playwright show-report e2e/report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.59.1"
+  }
+}
